@@ -1,11 +1,11 @@
 :root {
-    --primary-color: #6d1a2c; /* Deep Burgundy */
-    --secondary-color: #fcf8f5; /* Warm Ivory */
-    --text-dark: #3a2e30;
+    --primary-color: #3b0a59; /* Dark Purple */
+    --secondary-color: #ffffff; /* Pure White */
+    --text-dark: #2c0742; /* Deep Purple-Black */
     --text-light: #ffffff;
-    --accent-gold: #c59b27; /* Rich Gold */
-    --accent-gold-light: #ebd178; /* Champagne Gold */
-    --border-gold: rgba(197, 155, 39, 0.5);
+    --accent-lilac: #9e6bd6; /* Soft Lilac */
+    --accent-lilac-light: #d7bdf2; /* Light Lilac */
+    --border-lilac: rgba(158, 107, 214, 0.45);
 }
 
 * {
@@ -16,7 +16,7 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #efe8e4;
+    background-color: #f4effa;
     color: var(--text-dark);
     text-align: center;
     padding-bottom: 70px; 
@@ -33,29 +33,27 @@ body.no-scroll {
     margin: 0 auto;
     background-color: var(--secondary-color);
     position: relative;
-    box-shadow: 0 10px 40px rgba(60, 12, 24, 0.15);
+    box-shadow: 0 10px 40px rgba(59, 10, 89, 0.12);
     overflow: hidden;
-    border-left: 1px solid rgba(197, 155, 39, 0.35);
-    border-right: 1px solid rgba(197, 155, 39, 0.35);
+    border-left: 1px solid var(--border-lilac);
+    border-right: 1px solid var(--border-lilac);
 }
 
-/* ==========================================
-   STATIC GOLD BORDER OUTLINE (FIXED ON SCROLL)
-========================================== */
-.static-border {
+.floral-border {
     position: fixed;
-    top: 10px;
-    bottom: 66px; /* Berhenti tepat di atas bar navigasi bawah */
+    top: 0;
+    bottom: 58px; /* Berhenti tepat di atas menu bawah */
     left: 50%;
     transform: translateX(-50%);
-    width: calc(100% - 20px);
-    max-width: 460px;
-    border: 1.5px solid var(--accent-gold);
-    outline: 1px solid rgba(235, 209, 120, 0.65);
-    outline-offset: -5px;
-    border-radius: 8px;
-    pointer-events: none; /* Membolehkan sentuhan/klik tembus ke butang di bawah bingkai */
-    z-index: 990; /* Kekal di atas kandungan kad, tetapi di bawah menu & pop-up RSVP */
+    width: 100%;
+    max-width: 480px;
+    background-image: url('border.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    mix-blend-mode: multiply; /* Menjadikan bahagian putih di tengah lutsinar */
+    pointer-events: none; /* Supaya tetamu masih boleh klik butang & scroll */
+    z-index: 990;
 }
 
 /* ==========================================
@@ -67,12 +65,10 @@ body.no-scroll {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #240810;
-    background-image: linear-gradient(rgba(45, 10, 18, 0.45), rgba(45, 10, 18, 0.58)), 
-                      url('gambar.PNG');
-    background-position: center;
-    background-size: contain;
-    background-repeat: no-repeat;
+    /* Lutsinar dengan efek kabur lembut supaya halaman utama kelihatan di belakang */
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -100,13 +96,17 @@ body.no-scroll {
 }
 
 .cover-logo-img {
-    width: 150px;
-    max-width: 55vw;
-    height: auto;
-    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6));
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--accent-lilac);
+    box-shadow: 0 8px 25px rgba(59, 10, 89, 0.25);
     animation: pulse 2.2s infinite;
     transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     user-select: none;
+    object-position: 40%;
 }
 
 .cover-trigger:hover .cover-logo-img {
@@ -119,7 +119,7 @@ body.no-scroll {
 
 .tap-hint {
     margin-top: 16px;
-    color: var(--accent-gold-light);
+    color: var(--primary-color);
     font-family: 'Arial', sans-serif;
     font-size: 0.85rem;
     font-weight: bold;
@@ -128,7 +128,10 @@ body.no-scroll {
     text-decoration: underline;
     text-underline-offset: 6px;
     text-decoration-thickness: 1.5px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(59, 10, 89, 0.15);
     animation: fadePulse 2.2s infinite;
 }
 
@@ -139,22 +142,23 @@ body.no-scroll {
 }
 
 @keyframes fadePulse {
-    0%, 100% { opacity: 0.8; }
+    0%, 100% { opacity: 0.85; }
     50% { opacity: 1; }
 }
 
 /* ==========================================
-   BINGKAI EMAS DAN CORAK SUDUT (GOLD FRAME)
+   BINGKAI LILAC DAN CORAK SUDUT
 ========================================== */
 .wedding-frame {
     position: relative;
-    /* border: 1px solid var(--border-gold);
-    outline: 2px solid var(--border-gold); */
+    border: 1px solid var(--border-lilac);
+    outline: 1px solid rgba(215, 189, 242, 0.6);
     outline-offset: -7px;
     margin: 15px;
     background-color: #ffffff;
     border-radius: 6px;
     overflow: hidden;
+    box-shadow: 0 4px 18px rgba(59, 10, 89, 0.04);
 }
 
 .corner-ornament {
@@ -181,30 +185,32 @@ body.no-scroll {
     content: "";
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    background: linear-gradient(to right, transparent, var(--accent-lilac), transparent);
 }
 .gold-crest svg {
     width: 24px;
     height: 24px;
-    fill: var(--accent-gold);
+    fill: var(--accent-lilac);
 }
 
 /* ==========================================
-   TIPOGRAFI (PLAYFAIR DISPLAY & ARIAL)
+   TIPOGRAFI (PINYON SCRIPT, PLAYFAIR & ARIAL)
 ========================================== */
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
     font-weight: 600;
+    color: var(--primary-color);
 }
 
 .script-title {
-    font-family: 'Pinyon Script', cursive !important;
-    font-size: 2.8rem !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 2rem !important; /* Dikecilkan sedikit supaya seimbang untuk Playfair Display */
     color: var(--primary-color);
-    line-height: 1.15;
-    margin-bottom: 6px;
-    font-weight: normal;
-    text-shadow: 0 1px 2px rgba(109, 26, 44, 0.12);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(59, 10, 89, 0.1);
 }
 
 /* ==========================================
@@ -228,7 +234,7 @@ h1, h2, h3 {
 .anim-group.visible .d-5 { transition-delay: 0.9s; }
 
 /* ==========================================
-   PARTIKEL BUNGA / KELOPAK GUGUR
+   PARTIKEL BUNGA / KELOPAK GUGUR (LILAC)
 ========================================== */
 #particles-container {
     position: fixed;
@@ -242,23 +248,36 @@ h1, h2, h3 {
 }
 .particle {
     position: absolute;
-    background: radial-gradient(circle, rgba(235, 209, 120, 0.65) 0%, rgba(197, 155, 39, 0.12) 80%);
-    border-radius: 50%;
     pointer-events: none;
-    animation: fall linear infinite;
+    animation: fallSway linear infinite;
+    opacity: 0;
 }
-@keyframes fall {
-    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+
+.particle svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(59, 10, 89, 0.15));
+    animation: flutter 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes fallSway {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
     15% { opacity: 0.85; }
+    50% { transform: translateY(50vh) translateX(25px) rotate(12deg); }
     85% { opacity: 0.85; }
-    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    100% { transform: translateY(110vh) translateX(-20px) rotate(-10deg); opacity: 0; }
+}
+
+@keyframes flutter {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0.45); }
 }
 
 /* ==========================================
    BAHAGIAN KANDUNGAN UTAMA
 ========================================== */
 section {
-    padding: 40px 20px;
+    padding: 50px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -267,29 +286,44 @@ section {
 }
 
 #beranda {
-    background: linear-gradient(rgba(109, 26, 44, 0.78), rgba(78, 17, 31, 0.82)), 
+    background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(247, 240, 255, 0.82)), 
                 url('gambar.PNG') center/cover no-repeat;
-    color: var(--text-light);
+    color: var(--primary-color);
     min-height: 85vh;
-    border-bottom: 2px solid var(--accent-gold);
+    border-bottom: 1.5px solid var(--border-lilac);
 }
-#beranda h2 { font-size: 1.1rem; letter-spacing: 4px; margin-bottom: 12px; text-transform: uppercase; color: var(--accent-gold-light); font-weight: 400; }
+#beranda h2 { 
+    font-size: 1.1rem; 
+    letter-spacing: 4px; 
+    margin-bottom: 12px; 
+    text-transform: uppercase; 
+    color: var(--accent-lilac); 
+    font-weight: 600; 
+}
 #beranda h1 { 
     font-family: 'Pinyon Script', cursive; 
     font-size: 4.8rem; 
     line-height: 1.15; 
     margin-bottom: 15px; 
-    color: #ffffff; 
+    color: var(--primary-color); 
     font-weight: normal;
 }
-#beranda p { font-size: 0.95rem; letter-spacing: 2px; color: var(--accent-gold-light); }
+#beranda p { 
+    font-size: 0.95rem; 
+    letter-spacing: 2px; 
+    color: var(--primary-color); 
+    font-weight: bold;
+}
 
 /* Countdown */
 #countdown-section {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: #f8f3fc;
+    color: var(--primary-color);
     padding: 30px 20px;
-    border-bottom: 2px solid var(--accent-gold);
+    border-bottom: 1.5px solid var(--border-lilac);
+}
+#countdown-section .script-title {
+    color: var(--primary-color) !important;
 }
 .countdown-container {
     display: flex;
@@ -298,41 +332,55 @@ section {
     margin-top: 15px;
 }
 .time-box {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(235, 209, 120, 0.4);
+    background: #ffffff;
+    border: 1px solid var(--accent-lilac);
     padding: 10px;
     border-radius: 8px;
     min-width: 65px;
+    box-shadow: 0 3px 10px rgba(59, 10, 89, 0.06);
 }
 .time-box span {
     display: block;
     font-size: 1.55rem;
     font-weight: 700;
     font-family: 'Playfair Display', serif;
-    color: var(--accent-gold-light);
+    color: var(--primary-color);
 }
 .time-box p {
     font-size: 0.7rem;
     margin-top: 3px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    color: var(--accent-lilac);
+    font-weight: bold;
 }
 
 /* Info Pengantin */
-#info { background-color: transparent; }
+#info { background-color: #ffffff; }
 .bismillah { font-size: 1.8rem; margin-bottom: 15px; color: var(--primary-color); }
-.parents { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin: 12px 0; color: var(--primary-color); line-height: 1.5; }
+.parents { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.15rem; 
+    font-weight: 600; 
+    margin: 12px 0; 
+    color: var(--primary-color); 
+    line-height: 1.5; 
+}
+
+/* Nama Penuh Pengantin - Sama Font Dengan Hannani & Aiman (Pinyon Script) */
 .bride-groom-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.55rem;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.55rem;
     color: var(--primary-color);
-    margin: 10px 0;
-    font-weight: 600;
+    margin: 8px 0;
+    font-weight: normal;
+    line-height: 1.2;
 }
 
 /* Kotak Bingkai Aturcara, Lokasi & Hubungi */
 #aturcara, #lokasi, #hubungi {
     padding: 20px 15px;
+    background-color: #ffffff;
 }
 .frame-content {
     padding: 35px 20px;
@@ -342,6 +390,7 @@ section {
     font-size: 0.9rem;
     margin: 10px 0;
     line-height: 1.6;
+    color: var(--text-dark);
 }
 .schedule-line strong {
     display: block;
@@ -353,18 +402,18 @@ section {
 .btn {
     display: inline-block;
     background-color: var(--primary-color);
-    color: white;
+    color: #ffffff;
     padding: 11px 22px;
     text-decoration: none;
     border-radius: 25px;
     margin-top: 12px;
     font-size: 0.85rem;
     font-weight: bold;
-    border: 1px solid var(--accent-gold);
+    border: 1px solid var(--accent-lilac);
     transition: 0.3s;
-    box-shadow: 0 4px 10px rgba(109, 26, 44, 0.15);
+    box-shadow: 0 4px 10px rgba(59, 10, 89, 0.15);
 }
-.btn:hover { background-color: #4e111f; }
+.btn:hover { background-color: #54127d; }
 
 /* ==========================================
    BAHAGIAN HUBUNGI (CALL & WHATSAPP)
@@ -379,8 +428,8 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--secondary-color);
-    border: 1px solid rgba(197, 155, 39, 0.35);
+    background-color: #faf6fe;
+    border: 1px solid var(--border-lilac);
     padding: 12px 16px;
     border-radius: 10px;
     text-align: left;
@@ -394,7 +443,7 @@ section {
 }
 .contact-info span {
     font-size: 0.78rem;
-    color: #666666;
+    color: #72538a;
 }
 .contact-actions {
     display: flex;
@@ -411,7 +460,7 @@ section {
     text-decoration: none;
     font-size: 1rem;
     transition: transform 0.2s, opacity 0.2s;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    box-shadow: 0 3px 8px rgba(59, 10, 89, 0.15);
 }
 .contact-btn:hover {
     transform: scale(1.08);
@@ -429,19 +478,22 @@ section {
    RSVP (MODAL POP-UP)
 ========================================== */
 #rsvp {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: #f8f3fc;
+    color: var(--primary-color);
     padding: 40px 20px;
-    border-top: 2px solid var(--accent-gold);
-    border-bottom: 2px solid var(--accent-gold);
+    border-top: 1.5px solid var(--border-lilac);
+    border-bottom: 1.5px solid var(--border-lilac);
 }
 #rsvp .script-title {
-    color: var(--accent-gold-light);
+    color: var(--primary-color) !important;
+}
+#rsvp p {
+    color: #5a3c70 !important;
 }
 .btn-rsvp-main {
-    background-color: var(--accent-gold);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: 1px solid var(--accent-lilac);
     padding: 16px 30px;
     font-size: 0.95rem;
     border-radius: 30px;
@@ -449,12 +501,12 @@ section {
     font-weight: bold;
     letter-spacing: 1px;
     margin-top: 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    box-shadow: 0 6px 20px rgba(59, 10, 89, 0.2);
     transition: transform 0.2s, background-color 0.2s;
 }
 .btn-rsvp-main:hover {
     transform: translateY(-2px);
-    background-color: #b0881d;
+    background-color: #54127d;
 }
 
 /* RSVP Modal Overlay */
@@ -464,7 +516,7 @@ section {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(36, 8, 16, 0.75);
+    background: rgba(34, 6, 51, 0.65);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     z-index: 100000;
@@ -486,11 +538,11 @@ section {
     max-width: 400px;
     padding: 30px 25px;
     border-radius: 12px;
-    border: 1px solid var(--border-gold);
+    border: 1.5px solid var(--accent-lilac);
     position: relative;
     transform: translateY(20px);
     transition: transform 0.3s ease;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 15px 30px rgba(59, 10, 89, 0.25);
 }
 .modal-overlay.active .modal-content {
     transform: translateY(0);
@@ -500,7 +552,7 @@ section {
     top: 15px;
     right: 15px;
     font-size: 1.5rem;
-    color: #888;
+    color: var(--accent-lilac);
     cursor: pointer;
     background: none;
     border: none;
@@ -511,12 +563,17 @@ form h3 { margin-bottom: 20px; color: var(--primary-color); font-weight: bold; }
 input, select, textarea {
     padding: 12px;
     margin-bottom: 14px;
-    border: 1px solid #e2d5d8;
+    border: 1px solid #decff0;
     border-radius: 8px;
     font-family: 'Arial', sans-serif;
     font-size: 0.9rem;
     width: 100%;
-    background-color: #fcfafa;
+    background-color: #fcfaff;
+    color: var(--text-dark);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-lilac);
 }
 button[type="submit"] {
     background-color: var(--primary-color);
@@ -527,10 +584,10 @@ button[type="submit"] {
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
-    box-shadow: 0 4px 12px rgba(109, 26, 44, 0.2);
+    box-shadow: 0 4px 12px rgba(59, 10, 89, 0.2);
 }
 button[type="submit"]:hover {
-    background-color: #4e111f;
+    background-color: #54127d;
 }
 
 /* ==========================================
@@ -538,27 +595,27 @@ button[type="submit"]:hover {
 ========================================== */
 #ucapan-section {
     padding: 40px 15px 50px;
-    background-color: transparent;
+    background-color: #ffffff;
 }
 .ucapan-form-box {
     background: #ffffff;
-    border: 1px solid var(--border-gold);
+    border: 1px solid var(--border-lilac);
     padding: 20px;
     border-radius: 8px;
     max-width: 440px;
     width: 100%;
     margin: 20px auto;
-    box-shadow: 0 4px 15px rgba(109, 26, 44, 0.06);
+    box-shadow: 0 4px 15px rgba(59, 10, 89, 0.05);
 }
 .ucapan-form-box textarea, .ucapan-form-box input {
-    border: 1px solid #e2d5d8;
-    background-color: #fcfafa;
+    border: 1px solid #decff0;
+    background-color: #fcfaff;
     margin-bottom: 10px;
 }
 .btn-ucapan {
     background-color: var(--primary-color);
     color: white;
-    border: 1px solid var(--accent-gold);
+    border: 1px solid var(--accent-lilac);
     padding: 12px 20px;
     border-radius: 6px;
     cursor: pointer;
@@ -566,7 +623,7 @@ button[type="submit"]:hover {
     width: 100%;
 }
 .btn-ucapan:hover {
-    background-color: #4e111f;
+    background-color: #54127d;
 }
 
 /* Senarai Ucapan */
@@ -579,17 +636,17 @@ button[type="submit"]:hover {
     padding-right: 5px;
 }
 .ucapan-box::-webkit-scrollbar { width: 5px; }
-.ucapan-box::-webkit-scrollbar-thumb { background: #d4b8be; border-radius: 10px; }
+.ucapan-box::-webkit-scrollbar-thumb { background: var(--accent-lilac-light); border-radius: 10px; }
 
 .ucapan-card {
-    background-color: #ffffff;
+    background-color: #faf6fe;
     border-radius: 8px;
     padding: 14px 18px;
     margin-bottom: 12px;
     text-align: left;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    border: 1px solid #f2e9eb;
-    border-left: 3px solid var(--primary-color);
+    box-shadow: 0 2px 10px rgba(59, 10, 89, 0.04);
+    border: 1px solid #eee3fa;
+    border-left: 3px solid var(--accent-lilac);
 }
 .ucapan-nama {
     font-family: 'Playfair Display', serif;
@@ -601,9 +658,12 @@ button[type="submit"]:hover {
     align-items: center;
     gap: 7px;
 }
+.ucapan-nama i {
+    color: var(--accent-lilac) !important;
+}
 .ucapan-teks {
     font-size: 0.88rem;
-    color: #555555;
+    color: #4b2d63;
     line-height: 1.5;
     font-style: italic;
 }
@@ -614,18 +674,18 @@ button[type="submit"]:hover {
     bottom: 80px;
     right: 20px;
     background-color: var(--primary-color);
-    color: var(--accent-gold-light);
+    color: var(--accent-lilac-light);
     width: 44px;
     height: 44px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(59, 10, 89, 0.25);
     cursor: pointer;
     z-index: 999;
     font-size: 1.1rem;
-    border: 1.5px solid var(--accent-gold);
+    border: 1.5px solid var(--accent-lilac);
 }
 
 /* Bottom Nav */
@@ -637,16 +697,16 @@ button[type="submit"]:hover {
     width: 100%;
     max-width: 480px;
     background-color: #ffffff;
-    box-shadow: 0 -2px 15px rgba(60, 12, 24, 0.1);
+    box-shadow: 0 -2px 15px rgba(59, 10, 89, 0.08);
     display: flex;
     justify-content: space-around;
     padding: 10px 4px;
     z-index: 1000;
-    border-top: 1.5px solid rgba(197, 155, 39, 0.35);
+    border-top: 1.5px solid var(--border-lilac);
 }
 .bottom-nav a {
     text-decoration: none;
-    color: #888888;
+    color: #8b6da6;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -654,4 +714,4 @@ button[type="submit"]:hover {
     transition: color 0.3s;
 }
 .bottom-nav a i { font-size: 1.1rem; margin-bottom: 4px; }
-.bottom-nav a:hover, .bottom-nav a.active { color: var(--primary-color); }
+.bottom-nav a:hover, .bottom-nav a.active { color: var(--primary-color); font-weight: bold; }
