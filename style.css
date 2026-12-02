@@ -286,12 +286,11 @@ section {
 }
 
 #beranda {
-    background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(247, 240, 255, 0.82)), 
-                url('gambar.PNG') center/cover no-repeat;
-    color: var(--primary-color);
+    background: url('main.PNG') center/cover no-repeat;
     min-height: 85vh;
     border-bottom: 1.5px solid var(--border-lilac);
 }
+
 #beranda h2 { 
     font-size: 1.1rem; 
     letter-spacing: 4px; 
