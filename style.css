@@ -286,7 +286,7 @@ section {
 }
 
 #beranda {
-    background: url('main.PNG') center/cover no-repeat;
+    background: url('main.png') center/cover no-repeat;
     min-height: 85vh;
     border-bottom: 1.5px solid var(--border-lilac);
 }
